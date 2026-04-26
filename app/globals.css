@@ -1,0 +1,179 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --saffron: #ff7c11;
+  --lotus: #ff3370;
+  --jade: #00e882;
+  --dark-bg: #0a0e1a;
+  --card-bg: rgba(255, 255, 255, 0.05);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background-color: #0a0e1a;
+  color: #f1f5f9;
+  overflow-x: hidden;
+}
+
+.font-sinhala {
+  font-family: 'Noto Sans Sinhala', sans-serif;
+}
+
+/* Glassmorphism */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-light {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Leaflet map overrides */
+.leaflet-container {
+  background: #1a2035;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.leaflet-popup-content-wrapper {
+  background: rgba(15, 20, 40, 0.95);
+  color: #f1f5f9;
+  border: 1px solid rgba(255, 124, 17, 0.3);
+  border-radius: 16px;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+}
+
+.leaflet-popup-tip {
+  background: rgba(15, 20, 40, 0.95);
+}
+
+.leaflet-popup-close-button {
+  color: #ff7c11 !important;
+  font-size: 18px !important;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0e1a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ff7c11;
+  border-radius: 3px;
+}
+
+/* Status badges */
+.badge-open {
+  @apply bg-emerald-500/20 text-emerald-400 border border-emerald-500/30;
+}
+
+.badge-closed {
+  @apply bg-red-500/20 text-red-400 border border-red-500/30;
+}
+
+.badge-pending {
+  @apply bg-amber-500/20 text-amber-400 border border-amber-500/30;
+}
+
+.badge-rejected {
+  @apply bg-red-500/20 text-red-400 border border-red-500/30;
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #ff7c11, #ff3370);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Button styles */
+.btn-primary {
+  @apply bg-gradient-to-r from-saffron-500 to-lotus-500 text-white font-semibold px-6 py-3 rounded-xl hover:opacity-90 transition-all duration-200 shadow-lg hover:shadow-saffron-500/25 active:scale-95;
+}
+
+.btn-secondary {
+  @apply glass border border-white/10 text-white font-medium px-6 py-3 rounded-xl hover:bg-white/10 transition-all duration-200 active:scale-95;
+}
+
+/* Card styles */
+.dansal-card {
+  @apply glass rounded-2xl overflow-hidden hover:border-saffron-500/30 transition-all duration-300 hover:shadow-lg hover:shadow-saffron-500/10 hover:-translate-y-1;
+}
+
+/* Input styles */
+.input-field {
+  @apply glass w-full px-4 py-3 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:border-saffron-500/50 focus:ring-2 focus:ring-saffron-500/20 transition-all duration-200;
+}
+
+/* Loading spinner */
+.spinner {
+  @apply animate-spin rounded-full border-2 border-white/20 border-t-saffron-500;
+}
+
+/* Map marker pulse */
+.marker-pulse {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ff7c11;
+  box-shadow: 0 0 0 0 rgba(255, 124, 17, 0.7);
+  animation: markerPulse 2s infinite;
+}
+
+@keyframes markerPulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 124, 17, 0.7); }
+  70% { box-shadow: 0 0 0 15px rgba(255, 124, 17, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 124, 17, 0); }
+}
+
+.dansal-marker {
+  filter: drop-shadow(0 4px 8px rgba(255, 124, 17, 0.5));
+}
+
+/* Notification badge */
+.notif-badge {
+  @apply absolute -top-1 -right-1 bg-lotus-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center;
+}
+
+/* Animated background */
+.hero-bg {
+  background: 
+    radial-gradient(ellipse at 10% 50%, rgba(255, 124, 17, 0.15) 0%, transparent 60%),
+    radial-gradient(ellipse at 90% 20%, rgba(255, 51, 112, 0.1) 0%, transparent 60%),
+    #0a0e1a;
+}
+
+/* Page transitions */
+.page-enter {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 300ms ease-out;
+}
